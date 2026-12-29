@@ -5,4 +5,4 @@ appId: id.rizeva.wacmedia
 - inputText: "https://example.invalid"
 - stopApp
 - launchApp
-- assertNotVisible: "example.invalid"
+- assertNotVisible: ".*example\\.invalid.*"
