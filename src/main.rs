@@ -661,8 +661,14 @@ pub fn run_apk(cfg: &RunConfig) -> RunResult {
         step(&mut steps, i, "process_alive", &pid, pid_ok, format!("pid={}", pid.stdout.trim()));
         iter_ok &= pid_ok;
 
-        let focus = shell(&serial, "dumpsys window windows | grep -E 'mCurrentFocus|mFocusedApp' | head -2", t);
-        let fg = if focus.ok { foreground_package(&focus.stdout) } else { None };
+        // Real Android: focus lines live in `dumpsys window`, not the
+        // `windows` subcommand (Tinydroid returns them for both).
+        let mut focus = shell(&serial, "dumpsys window windows | grep -E 'mCurrentFocus|mFocusedApp' | head -2", t);
+        let mut fg = if focus.ok { foreground_package(&focus.stdout) } else { None };
+        if fg.is_none() {
+            focus = shell(&serial, "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2", t);
+            fg = if focus.ok { foreground_package(&focus.stdout) } else { None };
+        }
         let focus_ok = fg.as_deref() == Some(package.as_str());
         step(
             &mut steps,

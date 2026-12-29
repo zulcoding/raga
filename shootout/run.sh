@@ -8,6 +8,7 @@ APK="${APK:-wac-media-helper-debug-v3.apk}"
 OUT="${OUT:-shootout-out}"
 mkdir -p "$OUT"
 export PATH="$HOME/.maestro/bin:$PATH"
+export MAESTRO_CLI_NO_ANALYTICS=1
 {
   echo "date_utc=$(date -u +%FT%TZ)"
   echo "apk_sha256=$(sha256sum "$APK" | cut -d' ' -f1)"

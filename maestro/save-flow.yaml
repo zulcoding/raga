@@ -5,7 +5,7 @@ appId: id.rizeva.wacmedia
 - tapOn: "Base URL wac, contoh https://wac.example.com"
 - inputText: "https://example.invalid"
 - tapOn: "SIMPAN KONFIGURASI"
-- assertVisible: "example.invalid"
+- assertVisible: ".*example\\.invalid.*"
 - stopApp
 - launchApp
-- assertVisible: "example.invalid"
+- assertVisible: ".*example\\.invalid.*"
