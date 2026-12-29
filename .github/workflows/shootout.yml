@@ -1,6 +1,8 @@
 name: Commercial shootout (emulator)
 on:
   workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/shootout.yml", "shootout/**", "maestro/**"]
 jobs:
   shootout:
     runs-on: ubuntu-latest
