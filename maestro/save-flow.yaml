@@ -1,0 +1,11 @@
+appId: id.rizeva.wacmedia
+---
+- launchApp
+- assertVisible: "WAC Media Helper (debug)"
+- tapOn: "Base URL wac, contoh https://wac.example.com"
+- inputText: "https://example.invalid"
+- tapOn: "SIMPAN KONFIGURASI"
+- assertVisible: "example.invalid"
+- stopApp
+- launchApp
+- assertVisible: "example.invalid"

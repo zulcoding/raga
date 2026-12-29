@@ -1,0 +1,8 @@
+appId: id.rizeva.wacmedia
+---
+- launchApp
+- tapOn: "Base URL wac, contoh https://wac.example.com"
+- inputText: "https://example.invalid"
+- stopApp
+- launchApp
+- assertNotVisible: "example.invalid"
